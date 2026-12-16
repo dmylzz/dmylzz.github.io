@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙 · zzz886</title>
+<style>
+:root{--bg:#050810;--bg2:#0b1120;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#e2e8f0;--muted:#94a3b8;--accent:#fbbf24;--accent2:#f59e0b}
+body.light{--bg:#f4f6fb;--bg2:#e8edf7;--card:rgba(255,255,255,.72);--line:rgba(15,23,42,.10);--text:#172033;--muted:#5b6b82}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 800px at 70% 0%,#1e293b 0%,var(--bg2) 52%,var(--bg) 100%);overflow-x:hidden}
+body.light{background:radial-gradient(1200px 800px at 70% 0%,#fff 0%,var(--bg2) 55%,var(--bg) 100%)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.brand{letter-spacing:.18em;font-size:14px;color:var(--muted)}.brand b{color:var(--accent)}
+button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+.hero{text-align:center;margin-bottom:44px}
+.avatar{width:104px;height:104px;margin:0 auto 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#0b1120;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 64px rgba(251,191,36,.32)}
+h1{font-size:58px;letter-spacing:.35em;text-indent:.35em;margin-bottom:12px}
+.domain{color:var(--accent);font-size:15px;letter-spacing:.22em;margin-bottom:22px}
+.tagline{color:var(--muted);font-size:17px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h2{font-size:15px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
+.card p{color:var(--muted);line-height:1.9;font-size:15px}
+.clock{font-size:42px;font-weight:650}
+.quote{font-size:19px;line-height:1.8;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+.wide{grid-column:1/-1;text-align:center}
+.count{display:flex;justify-content:center;gap:26px}.count b{display:block;font-size:34px}.count span{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:44px;line-height:2}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="brand"><b>zzz886</b>.loc.cc</div><button id="theme" type="button">☀️ 白天</button></div>
+<main class="hero"><div class="avatar">龙</div><h1>龙</h1><div class="domain">zzz886.loc.cc</div>
+<p class="tagline"><span id="greeting">你好</span>，这里是我的小站。<br>慢慢来，比较快。</p></main>
+<section class="grid">
+<div class="card"><h2>此刻</h2><div class="clock" id="clock">--:--:--</div><p id="date"></p></div>
+<div class="card"><h2>今日一句</h2><p class="quote" id="quote"></p><p style="margin-top:14px"><button id="nextQuote" type="button">换一句</button></p></div>
+<div class="card"><h2>关于我</h2><p>一个喜欢折腾新东西的人。这个小站会慢慢长大，先从这一页开始，想到什么就往上加什么。</p></div>
+<div class="card"><h2>日常</h2><div class="tags"><span class="tag">折腾新工具</span><span class="tag">逛逛走走</span><span class="tag">听听看看</span><span class="tag">慢慢来</span></div><p style="margin-top:14px">内容还在路上，后面慢慢补。</p></div>
+<div class="card wide"><h2>距离新年</h2><div class="count"><div><b id="nd">-</b><span>天</span></div><div><b id="nh">-</b><span>时</span></div><div><b id="nm">-</b><span>分</span></div><div><b id="ns">-</b><span>秒</span></div></div></div>
+<div class="card wide"><h2>距离除夕</h2><div class="count"><div><b id="cd">-</b><span>天</span></div><div><b id="ch">-</b><span>时</span></div><div><b id="cm">-</b><span>分</span></div><div><b id="cs">-</b><span>秒</span></div></div></div>
+</section>
+<footer>© <span id="year"></span> 龙 · zzz886.loc.cc<br>慢慢来，比较快</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const quotes=['慢慢来，比较快。','想做的事，今天先做一点点。','好名字要抢早，好日子要慢慢过。','折腾本身，就是乐趣。','先完成，再完美。','路还长，星星也亮。','把日子过成自己喜欢的样子。'];
+let qi=new Date().getDate()%quotes.length;
+const showQuote=()=>{$('quote').textContent=quotes[qi]};showQuote();
+$('nextQuote').onclick=()=>{qi=(qi+1)%quotes.length;showQuote()};
+function tick(){const now=new Date(),pad=n=>String(n).padStart(2,'0');
+$('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+$('date').textContent=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日 · 星期'+'日一二三四五六'[now.getDay()];
+const h=now.getHours();$('greeting').textContent=h<6?'夜深了':h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
+$('year').textContent=now.getFullYear();
+const chuxi=[new Date(2027,1,5),new Date(2028,0,25),new Date(2029,1,12)];
+let diff=Math.max(0,(chuxi.find(d=>d>now)||chuxi[2])-now);
+$('cd').textContent=Math.floor(diff/86400000);$('ch').textContent=Math.floor(diff/3600000)%24;$('cm').textContent=Math.floor(diff/60000)%60;$('cs').textContent=Math.floor(diff/1000)%60;
+let nd=Math.max(0,new Date(now.getFullYear()+1,0,1)-now);
+$('nd').textContent=Math.floor(nd/86400000);$('nh').textContent=Math.floor(nd/3600000)%24;$('nm').textContent=Math.floor(nd/60000)%60;$('ns').textContent=Math.floor(nd/1000)%60;}
+tick();setInterval(tick,1000);
+$('theme').onclick=()=>{const l=document.body.classList.toggle('light');$('theme').textContent=l?'🌙 夜晚':'☀️ 白天'};
+</script>
+</body>
+</html>
