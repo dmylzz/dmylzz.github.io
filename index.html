@@ -68,5 +68,47 @@ $('nd').textContent=Math.floor(nd/86400000);$('nh').textContent=Math.floor(nd/36
 tick();setInterval(tick,1000);
 $('theme').onclick=()=>{const l=document.body.classList.toggle('light');$('theme').textContent=l?'🌙 夜晚':'☀️ 白天'};
 </script>
+<style>
+.imgdl-item img{cursor:zoom-in}
+.imgdl-lightbox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;background:rgba(0,0,0,.92);cursor:zoom-out}
+.imgdl-lightbox.open{display:flex}
+.imgdl-lightbox>img{max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+.imgdl-lb-bar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;max-width:100%}
+.imgdl-lb-name{color:#fff;font-size:14px;word-break:break-all;text-align:center}
+.imgdl-lb-btn{cursor:pointer}
+@media(max-width:640px){.imgdl-lightbox{padding:14px;gap:12px}.imgdl-lightbox>img{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}}
+</style>
+<div class="imgdl-lightbox" id="imgdlLightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+<img id="imgdlLbImg" alt="">
+<div class="imgdl-lb-bar"><span class="imgdl-lb-name" id="imgdlLbName"></span><a class="imgdl-btn imgdl-lb-btn" id="imgdlLbBtn" href="#" download>下载</a></div>
+</div>
+<script>
+(function(){
+var lb=document.getElementById('imgdlLightbox'),lbImg=document.getElementById('imgdlLbImg'),lbName=document.getElementById('imgdlLbName'),lbBtn=document.getElementById('imgdlLbBtn'),grid=document.getElementById('imgdlGrid'),origBtn=null;
+if(!lb||!grid)return;
+function close(){lb.classList.remove('open');document.body.style.overflow='';lbImg.removeAttribute('src');origBtn=null;}
+grid.addEventListener('click',function(e){
+var t=e.target;
+if(!t||t.tagName!=='IMG')return;
+var card=t.closest('.imgdl-item');
+if(!card)return;
+var title=card.querySelector('.imgdl-name'),btn=card.querySelector('.imgdl-btn');
+origBtn=btn;
+lbImg.src=t.src;
+lbImg.alt=title?title.textContent:'';
+lbName.textContent=title?title.textContent:'';
+if(btn)lbBtn.href=btn.href;
+lb.classList.add('open');
+document.body.style.overflow='hidden';
+});
+lb.addEventListener('click',function(e){
+if(e.target===lbBtn){e.preventDefault();e.stopPropagation();if(origBtn)origBtn.click();return;}
+close();
+});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'&&lb.classList.contains('open'))close();
+});
+})();
+</script>
 </body>
 </html>
