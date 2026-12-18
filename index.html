@@ -4,33 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA · zzz886</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#000000;--bg2:#111111;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--text:#f5f5f5;--muted:#a3a3a3;--accent:#ffffff;--accent2:#d4d4d4}
 body.light{--bg:#f5f5f5;--bg2:#e5e5e5;--card:rgba(255,255,255,.72);--line:rgba(0,0,0,.12);--text:#171717;--muted:#525252;--accent:#171717;--accent2:#404040}
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 800px at 70% 0%,#262626 0%,var(--bg2) 52%,var(--bg) 100%);overflow-x:hidden}
 body.light{background:radial-gradient(1200px 800px at 70% 0%,#fff 0%,var(--bg2) 55%,var(--bg) 100%)}
-.wrap{width:min(1200px,94vw);max-width:1200px;margin-top:0;margin-bottom:0;margin-left:auto;margin-right:auto;padding-top:28px;padding-bottom:56px;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.wrap{width:min(1600px,92vw);max-width:1600px;margin-top:0;margin-bottom:0;margin-left:auto;margin-right:auto;padding-top:28px;padding-bottom:56px;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
 .brand{letter-spacing:.18em;font-size:14px;color:var(--muted)}.brand b{color:var(--accent)}
-button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px;transition:transform .25s ease}
+button:hover{transform:scale(1.05)}button:active{transform:scale(1.08)}
 .hero{text-align:center;margin-bottom:44px}
 .avatar{width:104px;height:104px;margin:0 auto 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#000000;background:linear-gradient(135deg,#ffffff,#d4d4d4);box-shadow:0 0 64px rgba(255,255,255,.18)}
 h1{font-size:clamp(46px,7vw,84px);letter-spacing:.35em;text-indent:.35em;margin-bottom:12px}
 .domain{color:var(--accent);font-size:15px;letter-spacing:.22em;margin-bottom:22px}
 .tagline{color:var(--muted);font-size:17px;line-height:1.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transform-origin:center;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.28);position:relative;z-index:1}.card.wide:hover{transform:translateY(-3px) scale(1.01)}}
+.card:active{transform:scale(1.03)}
+.card.wide:active{transform:scale(1.015)}
 .card h2{font-size:15px;letter-spacing:.22em;color:var(--accent);margin-bottom:14px}
 .card p{color:var(--muted);line-height:1.9;font-size:15px}
+.card a{color:var(--accent);text-decoration:none;font-weight:600}
+.card a:hover{text-decoration:underline}
 .clock{font-size:42px;font-weight:650}
 .quote{font-size:19px;line-height:1.8;color:var(--text)}
 .tags{display:flex;flex-wrap:wrap;gap:9px}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
 .wide{grid-column:1/-1;text-align:center}
-.count{display:flex;justify-content:center;gap:26px}.count b{display:block;font-size:34px}.count span{color:var(--muted);font-size:13px}
+.count{display:flex;justify-content:center;gap:clamp(26px,4vw,72px)}.count b{display:block;font-size:clamp(34px,3vw,48px)}.count span{color:var(--muted);font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:44px;line-height:2}
-@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:46px}}
+@media(max-width:640px){.wrap{width:94vw}.grid{grid-template-columns:1fr}h1{font-size:46px}}
 </style>
 </head>
 <body>
@@ -44,10 +50,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:44px;line-
 <div class="card"><h2>关于我</h2><p>一个喜欢折腾新东西的人。这个小站会慢慢长大，先从这一页开始，想到什么就往上加什么。</p></div>
 <div class="card"><h2>日常</h2><div class="tags"><span class="tag">折腾新工具</span><span class="tag">逛逛走走</span><span class="tag">听听看看</span><span class="tag">慢慢来</span></div><p style="margin-top:14px">内容还在路上，后面慢慢补。</p></div>
 <div class="card"><h2>富士山下· 陈奕迅</h2><p><a href="music.html">播放器/ MV →</a> </p></div>
+<div class="card"><h2>IMAGE DOWNLOADS · 图片下载</h2><p><a href="images.html">图片下载区 →</a></p><p style="margin-top:10px">预览放大、下载后台图片。</p></div>
 <div class="card wide"><h2>距离新年</h2><div class="count"><div><b id="nd">-</b><span>天</span></div><div><b id="nh">-</b><span>时</span></div><div><b id="nm">-</b><span>分</span></div><div><b id="ns">-</b><span>秒</span></div></div></div>
 <div class="card wide"><h2>距离除夕</h2><div class="count"><div><b id="cd">-</b><span>天</span></div><div><b id="ch">-</b><span>时</span></div><div><b id="cm">-</b><span>分</span></div><div><b id="cs">-</b><span>秒</span></div></div></div>
 </section>
-<section class="card imgdl"><h2>IMAGE DOWNLOADS · 图片下载</h2><p class="imgdl-sub">点击下载按钮即可保存图片</p><div class="imgdl-grid" id="imgdlGrid"><div class="imgdl-empty">加载中…</div></div><style>.imgdl{margin-top:18px}.imgdl-sub{color:var(--muted);font-size:13px;margin:-6px 0 18px}.imgdl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.imgdl-item{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);transition:transform .2s ease}.imgdl-item:hover{transform:translateY(-2px)}.imgdl-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:rgba(127,127,127,.12)}.imgdl-meta{padding:12px 14px 14px}.imgdl-name{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.imgdl-count{font-size:12px;color:var(--muted);margin:6px 0 12px}.imgdl-btn{display:inline-block;padding:8px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-size:13px;font-weight:700;text-decoration:none;transition:opacity .2s ease}.imgdl-btn:hover{opacity:.85}.imgdl-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:36px 16px;border:1px dashed var(--line);border-radius:16px}@media(max-width:1024px){.imgdl-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.imgdl-grid{grid-template-columns:repeat(2,1fr);gap:12px}.imgdl-meta{padding:10px 12px 12px}.imgdl-btn{padding:7px 14px}}</style><script>(function(){var base='https://admin.zzz886.loc.cc';var grid=document.getElementById('imgdlGrid');function empty(){grid.innerHTML='';var d=document.createElement('div');d.className='imgdl-empty';d.textContent='暂无图片';grid.appendChild(d);}function nameOf(it){if(typeof it==='string')return it;if(it&&typeof it==='object')return it.name||it.file||it.filename||it.key||it.path||'';return '';}function countOf(v){if(typeof v==='number')return v;if(v&&typeof v==='object')return Number(v.n||v.count||v.downloads||v.download_count||v.total||v.value||0)||0;return Number(v)||0;}function enc(n){return n.split('/').map(encodeURIComponent).join('/');}Promise.allSettled([fetch(base+'/list?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),fetch(base+'/counts?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})]).then(function(res){var listData=res[0].status==='fulfilled'?res[0].value:[];var countsData=res[1].status==='fulfilled'?res[1].value:{};var list=Array.isArray(listData)?listData:(listData.files||listData.images||listData.items||listData.list||[]);var counts={};if(Array.isArray(countsData)){countsData.forEach(function(it){if(Array.isArray(it)){counts[it[0]]=countOf(it[1]);}else if(it&&typeof it==='object'){var n=nameOf(it);if(n)counts[n]=countOf(it);}});}else if(countsData&&typeof countsData==='object'){Object.keys(countsData).forEach(function(k){counts[k]=countOf(countsData[k]);});}var names=list.map(nameOf).filter(Boolean);if(!names.length){empty();return;}grid.innerHTML='';names.forEach(function(name){var clean=name;while(clean.charAt(0)==='/')clean=clean.slice(1);var card=document.createElement('div');card.className='imgdl-item';var img=document.createElement('img');img.src=base+'/img/'+enc(clean);img.alt=clean;img.loading='lazy';var meta=document.createElement('div');meta.className='imgdl-meta';var title=document.createElement('div');title.className='imgdl-name';title.textContent=clean;title.title=clean;var n=counts[name]||counts[clean]||counts[clean.split('/').pop()]||0;var cnt=document.createElement('div');cnt.className='imgdl-count';cnt.textContent='已下载 '+n+' 次';var btn=document.createElement('a');btn.className='imgdl-btn';btn.href=base+'/d/'+enc(clean);btn.textContent='下载';btn.setAttribute('download','');btn.addEventListener('click',function(){n+=1;cnt.textContent='已下载 '+n+' 次';});meta.appendChild(title);meta.appendChild(cnt);meta.appendChild(btn);card.appendChild(img);card.appendChild(meta);grid.appendChild(card);});}).catch(empty);})();</script></section><footer>© <span id="year"></span> NOVA · zzz886.loc.cc<br>慢慢来，比较快 · <a href="https://admin.zzz886.loc.cc/admin" style="color:var(--bg2);text-decoration:none;opacity:.3;padding:04px">·</a></footer>
+<footer>© <span id="year"></span> NOVA · zzz886.loc.cc<br>慢慢来，比较快 · <a href="https://admin.zzz886.loc.cc/admin" style="color:var(--bg2);text-decoration:none;opacity:.3;padding:04px">·</a></footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -67,48 +74,6 @@ let nd=Math.max(0,new Date(now.getFullYear()+1,0,1)-now);
 $('nd').textContent=Math.floor(nd/86400000);$('nh').textContent=Math.floor(nd/3600000)%24;$('nm').textContent=Math.floor(nd/60000)%60;$('ns').textContent=Math.floor(nd/1000)%60;}
 tick();setInterval(tick,1000);
 $('theme').onclick=()=>{const l=document.body.classList.toggle('light');$('theme').textContent=l?'🌙 夜晚':'☀️ 白天'};
-</script>
-<style>
-.imgdl-item img{cursor:zoom-in}
-.imgdl-lightbox{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;background:rgba(0,0,0,.92);cursor:zoom-out}
-.imgdl-lightbox.open{display:flex}
-.imgdl-lightbox>img{max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);width:auto;height:auto;object-fit:contain;border-radius:8px}
-.imgdl-lb-bar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;max-width:100%}
-.imgdl-lb-name{color:#fff;font-size:14px;word-break:break-all;text-align:center}
-.imgdl-lb-btn{cursor:pointer}
-@media(max-width:640px){.imgdl-lightbox{padding:14px;gap:12px}.imgdl-lightbox>img{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}}
-</style>
-<div class="imgdl-lightbox" id="imgdlLightbox" role="dialog" aria-modal="true" aria-label="图片预览">
-<img id="imgdlLbImg" alt="">
-<div class="imgdl-lb-bar"><span class="imgdl-lb-name" id="imgdlLbName"></span><a class="imgdl-btn imgdl-lb-btn" id="imgdlLbBtn" href="#" download>下载</a></div>
-</div>
-<script>
-(function(){
-var lb=document.getElementById('imgdlLightbox'),lbImg=document.getElementById('imgdlLbImg'),lbName=document.getElementById('imgdlLbName'),lbBtn=document.getElementById('imgdlLbBtn'),grid=document.getElementById('imgdlGrid'),origBtn=null;
-if(!lb||!grid)return;
-function close(){lb.classList.remove('open');document.body.style.overflow='';lbImg.removeAttribute('src');origBtn=null;}
-grid.addEventListener('click',function(e){
-var t=e.target;
-if(!t||t.tagName!=='IMG')return;
-var card=t.closest('.imgdl-item');
-if(!card)return;
-var title=card.querySelector('.imgdl-name'),btn=card.querySelector('.imgdl-btn');
-origBtn=btn;
-lbImg.src=t.src;
-lbImg.alt=title?title.textContent:'';
-lbName.textContent=title?title.textContent:'';
-if(btn)lbBtn.href=btn.href;
-lb.classList.add('open');
-document.body.style.overflow='hidden';
-});
-lb.addEventListener('click',function(e){
-if(e.target===lbBtn){e.preventDefault();e.stopPropagation();if(origBtn)origBtn.click();return;}
-close();
-});
-document.addEventListener('keydown',function(e){
-if(e.key==='Escape'&&lb.classList.contains('open'))close();
-});
-})();
 </script>
 </body>
 </html>
