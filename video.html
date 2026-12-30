@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频下载 · NOVA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+<style>
+:root{--bg:#000;--bg2:#111;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--text:#f5f5f5;--muted:#a3a3a3}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{min-height:100vh;margin:0;color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 800px at 70% 0%,#262626 0%,var(--bg2) 52%,var(--bg) 100%)}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,3.5vw,40px) 48px}
+a{color:var(--text)}
+h1{font-size:clamp(26px,6vw,40px);letter-spacing:.12em;margin:18px 0 8px}
+.sub{color:var(--muted);line-height:1.9}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:22px}
+textarea{width:100%;min-height:96px;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;resize:vertical}
+textarea:focus{outline:none;border-color:rgba(255,255,255,.45)}
+button{border:1px solid var(--line);background:#fff;color:#000;border-radius:999px;padding:11px 26px;font-size:16px;font-weight:650;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.5;cursor:wait}
+#msg{color:var(--muted);margin-top:14px;line-height:1.8;word-break:break-all}
+#result{display:none;margin-top:18px}
+#cover{width:100%;max-height:420px;object-fit:cover;border-radius:14px;display:none}
+#title{font-size:19px;font-weight:650;margin-top:14px;line-height:1.6}
+#author{color:var(--muted);margin-top:4px}
+.dl{display:inline-block;background:#fff;color:#000;border-radius:999px;padding:11px 26px;font-weight:650;text-decoration:none;margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);margin-top:36px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html">← 返回主页</a>
+<h1>视频下载</h1>
+<p class="sub">粘贴分享链接或整段分享文案，解析出无水印视频。支持抖音、快手、B站、微博；小红书先试，地区限制时可能解析不了。B站未登录最高 720P。链接有时效，解析后尽快下载。</p>
+<div class="tags"><span class="tag">抖音</span><span class="tag">快手</span><span class="tag">B站</span><span class="tag">微博</span><span class="tag">小红书</span></div>
+<div class="box">
+<textarea id="input" placeholder="把分享文案粘贴到这里，例如：7.64 复制打开抖音，看看【…】 https://v.douyin.com/…"></textarea>
+<button id="go" type="button">解析</button>
+<div id="msg"></div>
+<div id="result">
+<img id="cover" alt="">
+<div id="title"></div>
+<div id="author"></div>
+<a id="dl" class="dl" href="#" target="_blank" rel="noopener">下载视频</a>
+</div>
+</div>
+<footer>© NOVA · zzz886.loc.cc</footer>
+</div>
+<script>
+const API='https://admin.zzz886.loc.cc';
+const $=id=>document.getElementById(id);
+$('go').onclick=async()=>{
+  const text=$('input').value.trim();
+  if(!text){$('msg').textContent='先粘贴链接';return}
+  $('go').disabled=true;$('go').textContent='解析中…';$('msg').textContent='';$('result').style.display='none';
+  try{
+    const r=await fetch(API+'/parse?text='+encodeURIComponent(text));
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'解析失败');
+    const d=j.data;
+    $('title').textContent=d.title||'（无标题）';
+    $('author').textContent=(d.platform||'')+(d.author?' · '+d.author:'');
+    if(d.cover){$('cover').src=d.cover;$('cover').style.display='block'}else{$('cover').style.display='none'}
+    const name=((d.title||'video').replace(/[\\/:*?"<>|]/g,'').slice(0,60)||'video')+'.mp4';
+    $('dl').href=d.needProxy?API+'/dl?u='+encodeURIComponent(d.url)+'&ref='+encodeURIComponent(d.referer||'')+'&name='+encodeURIComponent(name):d.url;
+    $('result').style.display='block';
+    $('msg').textContent='解析好了，点下载视频。手机上如果直接播放，长按或用浏览器菜单保存。';
+  }catch(e){$('msg').textContent='没解析出来：'+e.message}
+  $('go').disabled=false;$('go').textContent='解析';
+};
+</script>
+</body>
+</html>
